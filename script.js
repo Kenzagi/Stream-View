@@ -50,34 +50,77 @@ for (var i = 0; i < links.length; i++) {
 
 
 
+//---------- SHARE MODAL CODE --------------------//
+
+const modal = document.getElementById('share-modal');
+const sharebtn = document.getElementById('sharebtn');
+let show = false;
+var current = document.getElementsByClassName("scale-in-top");
+
+sharebtn.addEventListener("click", (event) => {
+
+	if(!show){
+		modal.style.maxHeight = "100px";
+		show = true;
+	}
+	else{
+		modal.style.maxHeight = "0";
+		show = false;
+	}
+});
+
+
+
+//---------- NOTIFICATIONS MODAL CODE --------------------//
+
+var notifications = document.getElementById('notifications_btn');
+const notifications_modal = document.getElementById('notifications');
+let showNotis = false;
+notifications.addEventListener("click", (event) => {
+	
+	if(!showNotis){
+		notifications_modal.style.maxHeight = "320px";
+		showNotis = true;
+	}
+	else{
+		notifications_modal.style.maxHeight = "0";
+		showNotis = false;
+	}
+
+});
+
+
+
+
+
 //----------SEARCH MOVIE API--------------------//
 
-async function fetchData(){
+// async function fetchData(){
 
-    try{
-		const name = document.getElementById("name");
-        const pokemonName = document.getElementById("pokemonName").value.toLowerCase();
-        const response = await fetch(`http://www.omdbapi.com/?apikey=[yourkey]&`);
+//     try{
+// 		const name = document.getElementById("name");
+//         const pokemonName = document.getElementById("pokemonName").value.toLowerCase();
+//         const response = await fetch(`http://www.omdbapi.com/?apikey=[yourkey]&`);
 		
 
-        if(!response.ok){
-            throw new Error("Could not fetch resource");
-        }
+//         if(!response.ok){
+//             throw new Error("Could not fetch resource");
+//         }
 		
-        const data = await response.json();
+//         const data = await response.json();
 		
-		name.classList.remove("fade");
+// 		name.classList.remove("fade");
 		
-		name.innerHTML = data.name;
+// 		name.innerHTML = data.name;
 		
-		/* name.classList.add("fade");
-		imgElement.classList.add("fade"); */
-		console.log(data);
-    }
-    catch(error){
-		if(pokemonName.value === "")
-        alert("Enter pokemon name");
-		else
-		alert("Could not find pokemon");
-    }
-}
+// 		/* name.classList.add("fade");
+// 		imgElement.classList.add("fade"); */
+// 		console.log(data);
+//     }
+//     catch(error){
+// 		if(pokemonName.value === "")
+//         alert("Enter pokemon name");
+// 		else
+// 		alert("Could not find pokemon");
+//     }
+// }

@@ -48,11 +48,98 @@
 		<div class="bg1">
 			<div class="content-area">
 				<div class="top-section">
-					<a href="#"><img class="icon" style="width: 20px" src="back.svg" alt="icon"/><span>Back</span></a>
+					<a href="#" class="back expand-btn"><img class="icon" style="width: 20px" src="back.svg" alt="icon"/><span>Back</span></a>
 					
 					<div class="account-area">
-						<a href="#"><img class="icon" style="width: 25px" src="share.svg" alt="icon"/></a>
-						<a href="#"><img class="icon" style="width: 25px" src="notification.svg" alt="icon"/></a>
+						<div id="sharebtn" class="share-btn expand-btn"><img class="icon" style="width: 25px" src="share.svg" alt="icon"/>
+							<span class="" id="share-modal">
+								<div class="share-modal">
+									<div class="share-options">
+										<button type="submit"><img class="icon" src="share.svg" alt="icon"/>Link</button>
+										<button type="submit"><img class="icon" src="share.svg" alt="icon"/>Discord</button>
+										<button type="submit"><img class="icon" src="share.svg" alt="icon"/>Reddit</button>
+									</div>
+								</div>
+							</span>
+						</div>
+						<div id="notifications_btn" class="notifications-btn expand-btn"><img class="icon" style="width: 25px" src="notification.svg" alt="icon"/>
+							 <div id="notifications" class="notifications">
+								<!-- <div class="notifications"> -->
+									<a href="" class="notification">
+										<div class="content">
+											<div class="account-photo">
+												
+											</div>
+											<div>
+												<h4>Tokyo Revengers</h4>
+												<p>New episode is now available.</p>
+												<p class="time">23 minutes ago</p>
+											</div>
+										</div>
+									</a>
+									<a href="" class="notification">
+										<div class="content">
+											<div class="account-photo">
+												
+											</div>
+											<div>
+												<h4>Watch Party Invitation</h4>
+												<p>Tap to view party details.</p>
+												<p class="time">1 day ago</p>
+											</div>
+										</div>
+									</a>
+									<a href="" class="notification">
+										<div class="content">
+											<div class="account-photo">
+												
+											</div>
+											<div>
+												<h4>Watch Party Invitation</h4>
+												<p>Tap to view party details.</p>
+												<p class="time">1 day ago</p>
+											</div>
+										</div>
+									</a>
+									<a href="" class="notification">
+										<div class="content">
+											<div class="account-photo">
+												
+											</div>
+											<div>
+												<h4>Watch Party Invitation</h4>
+												<p>Tap to view party details.</p>
+												<p class="time">1 day ago</p>
+											</div>
+										</div>
+									</a>
+									<a href="" class="notification">
+										<div class="content">
+											<div class="account-photo">
+												
+											</div>
+											<div>
+												<h4>Watch Party Invitation</h4>
+												<p>Tap to view party details.</p>
+												<p class="time">1 day ago</p>
+											</div>
+										</div>
+									</a>
+									<a href="" class="notification">
+										<div class="content">
+											<div class="account-photo">
+												
+											</div>
+											<div>
+												<h4>Watch Party Invitation</h4>
+												<p>Tap to view party details.</p>
+												<p class="time">1 day ago</p>
+											</div>
+										</div>
+									</a>
+								<!-- </div> -->
+							</div>
+						</div>
 						
 						<div class="account">
 							<div class="account-photo">
@@ -71,11 +158,11 @@
 					<div class="details">
 						<div class="description">
 							<div class="element poster" style="background-image: url(cover.jpg);">
-								<img class="icon" style="width: 100px" src="play.svg" alt="icon"/>
+								<img class="icon" src="play.svg" alt="icon"/>
 							</div>
 							<div class="movie-details">
 								<h2>Fire Force</h2>
-								<p>For years, humanity has been plagued by the chaotic phenomenon of Spontaneous Human Combustion, randomly transforming individuals into violent, flaming creatures known as Infernals.</p>
+								<p>For years, humanity has been plagued by the chaotic phenomenon of Spontaneous Human Combustion, randomly transforming individuals into violent, flaming creatures known as Infernals...</p>
 								<div class="genres">
 									<a href="#"><span>Shounen</span></a>
 									<a href="#"><span>Action</span></a>
@@ -109,6 +196,6 @@
 		</div>
 
     </div>
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 </html>

@@ -8,6 +8,10 @@
     /* color: #E1324B; */
 }
 
+body{
+	overflow: hidden;
+}
+
 .container{
     width: 100%;
     height: 100vh;
@@ -31,7 +35,7 @@ nav{
     justify-content: space-between;
     padding: 20px 0px;
 	/* From https://css.glass */
-	background: #2A2424;
+	background: #FCFCFC;
 	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 	backdrop-filter: blur(6.6px);
 	-webkit-backdrop-filter: blur(6.6px);
@@ -47,13 +51,13 @@ nav{
     width: 100%;
     text-transform: uppercase;
     font-size: 14px;
-    color: #E1324B;
+    color: #058A85;
 	padding: 0 30px;
     letter-spacing: .1em;
 }
 
 .logo span{
-    color: #fffaff;
+    color: #404E4F;
 }
 
 .logo img{
@@ -72,26 +76,33 @@ nav{
 }
 
 .link{
-    color: #fffaff;
+    color: #404E4F;
     width: 100%;
-    font-size: 16px;
+    font-size: .9rem;
     font-weight: 300;
     text-decoration: none;
     display: flex;
     align-items: center;
 	gap: 20px;
-	padding: 8px 12px;
+	/* padding: 8px 12px; */
 	border-radius: 12px;
 	transition: .4s linear;
+
+	span{
+		width: 100%;
+		/* background-color: #058A85; */
+		border-radius: 8px;
+		padding: 8px 12px;
+	}
 }
 
 .link:hover{
 	background: rgba(250, 250, 250, .1);
 }
 
-.active:hover{
-	background: #E1324B;
-}
+/* .active:hover{
+	background: #058A85;
+} */
 /* .menu a{
     color: #fffaff;
     width: 100%;
@@ -106,8 +117,12 @@ nav{
 
 .active {
 	/* padding: 8px 12px; */
-	background: #E1324B;
 	transition: .2s linear;
+	
+	span{
+		background: #E1324B;
+		color: #FCFCFC;
+	}
 }
 
 .menu a img{
@@ -163,7 +178,7 @@ nav{
 .discount button{
 	margin: 50px 0 0 0;
 	width: 100%;
-	background: #2A2424;
+	background: #404E4F;
 	border-radius: 8px;
 	height: 50px;
 	color: #ebebeb;
@@ -187,7 +202,7 @@ nav{
 }
 
 .bg1 .content-area{
-	background-image: linear-gradient(0deg, #2A2424 30%, transparent 100%);
+	background-image: linear-gradient(0deg, #58594A 10%, transparent 100%);
 	width: 100%;
 	height: 100%;
 	display: flex;
@@ -209,7 +224,8 @@ nav{
 	background: rgba(255, 250, 255, .1);
 	padding: 12px 18px;
 	border-radius: 50px;
-	
+	border: 1px solid transparent;
+	transition: .3s ease;
 }
 
 .top-section{
@@ -223,14 +239,258 @@ nav{
 	display: flex;
     align-items: center;
 	justify-content: center;
-	gap: 18px;
+	gap: 1.2rem;
+
+	.expand-btn{
+		border: 1px solid transparent;
+		transition: .3s ease;
+	}
 }
 
-.account-area a{
+.expand-btn:hover{
+	border: 1px solid rgba(255, 250, 255, .3);
+}
+
+.account-area .share-btn{
 	padding: 12px;
 	border-radius: 50px;
+	display: flex;
+	align-items: start;
+	position: relative;
+	background: rgba(255, 250, 255, .1);
+	cursor: pointer;
 	
+	span{
+		background-color: #FCFCFC;
+		max-height: 0;
+		min-width: 100px;
+		position: absolute;
+		top: 60px;
+		left: -92px;
+		cursor: default;
+		border-radius: 8px;
+		display: flex;
+		/* align-items: center; */
+		justify-content: space-between;
+		overflow:hidden;
+		transition: .4s ease;
+		
+
+		.share-modal{
+
+			.share-options{
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1rem;
+				padding: 1rem 1.4rem;
+
+				button{
+					cursor: pointer;
+					outline: none;
+					border: none;
+					color: #565c56;
+					display: flex;
+					flex-direction: column;
+					align-items: center;
+					justify-content: space-between;
+					background-color: transparent;
+					gap: .5rem;
+
+					img{
+						border-radius: 50px;
+						padding: 12px;
+						width: 48px;
+						background-color: #565c56;
+					}
+				}
+			}
+		}
+	}
 }
+
+.notifications-btn{
+	background: rgba(255, 250, 255, .1);
+	padding: 12px;
+	gap: 1rem;
+	display: flex;
+	align-items: start;
+	border-radius: 50px;
+	position: relative;
+	cursor: pointer;
+	
+
+	.notification{
+		/* background-color: #FCFCFC; */
+		color: #565c56;
+		border-radius: 0;
+		display: flex;
+		align-items: start;
+		justify-content: space-between;
+		width: 100%;
+		min-width: 320px;
+		padding: .6rem .8rem;
+		
+
+		.content{
+			display: flex;
+			align-items: start;
+			justify-content: space-between;
+			gap: .5rem;
+
+			div{
+				display: flex;
+				align-items: start;
+				flex-direction: column;
+				justify-content: space-between;
+
+				h4{
+					color: #404f40;
+					font-size: medium;
+					font-weight: 500;
+				}
+
+				p{
+					font-size: .75rem;
+					font-weight: 400;
+					color: #565c56;
+				}
+
+				.time{
+					font-weight: 300;
+					opacity: .8;
+					font-size: .7rem;
+				}
+			}
+		}
+	}
+}
+
+.border{
+	border: 4px solid #e41683;
+}
+
+
+.notifications{
+	min-width: 300px;
+	max-height: 0;
+	overflow: auto;
+	border-radius: 12px;
+	background: #FCFCFC;
+	position: absolute;
+	top: 60px;
+	right: -60px;
+	transition: .6s ease;
+	
+
+	.account-photo{
+		background-image: url(user.jpg);
+		background-size: cover;
+		background-position: center;
+		object-fit: cover;
+		width: 45px;
+		height: 45px;
+		border-radius: 50px;
+		padding-right: 8px;
+	}
+}
+
+/*.notifications{
+	
+	display: flex;
+	align-items: start;
+	justify-content: space-between;
+	flex-direction: column;
+	 height: 100%;
+	width: 100%;
+	max-height: 350px;
+	overflow: scroll;
+	border-radius: 8px;
+}*/
+
+/* SHARE MODAL ANIMATIONS */
+
+.scale-in-top {
+	-webkit-animation: scale-in-top 0.4s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+	        animation: scale-in-top 0.4s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+}
+
+@-webkit-keyframes scale-in-top {
+	0% {
+	  -webkit-transform: scale(0);
+			  transform: scale(0);
+	  -webkit-transform-origin: 50% 0%;
+			  transform-origin: 50% 0%;
+	  opacity: 1;
+	}
+	100% {
+	  -webkit-transform: scale(1);
+			  transform: scale(1);
+	  -webkit-transform-origin: 50% 0%;
+			  transform-origin: 50% 0%;
+	  opacity: 1;
+	}
+  }
+  @keyframes scale-in-top {
+	0% {
+	  -webkit-transform: scale(0);
+			  transform: scale(0);
+	  -webkit-transform-origin: 50% 0%;
+			  transform-origin: 50% 0%;
+	  opacity: 1;
+	}
+	100% {
+	  -webkit-transform: scale(1);
+			  transform: scale(1);
+	  -webkit-transform-origin: 50% 0%;
+			  transform-origin: 50% 0%;
+	  opacity: 1;
+	}
+  }
+  
+/* Exit MODAL ANIMATIONS */
+  .scale-out-top {
+	-webkit-animation: scale-out-top 0.5s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;
+	        animation: scale-out-top 0.5s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;
+}
+
+@-webkit-keyframes scale-out-top {
+	0% {
+	  -webkit-transform: scale(1);
+			  transform: scale(1);
+	  -webkit-transform-origin: 50% 0%;
+			  transform-origin: 50% 0%;
+	  opacity: 1;
+	}
+	100% {
+	  -webkit-transform: scale(0);
+			  transform: scale(0);
+	  -webkit-transform-origin: 50% 0%;
+			  transform-origin: 50% 0%;
+	  opacity: 1;
+	}
+  }
+  @keyframes scale-out-top {
+	0% {
+	  -webkit-transform: scale(1);
+			  transform: scale(1);
+	  -webkit-transform-origin: 50% 0%;
+			  transform-origin: 50% 0%;
+	  opacity: 1;
+	}
+	100% {
+	  -webkit-transform: scale(0);
+			  transform: scale(0);
+	  -webkit-transform-origin: 50% 0%;
+			  transform-origin: 50% 0%;
+	  opacity: 1;
+	}
+  }
+  
+
+/* SHARE MODAL ANIMATIONS */
+
+
 
 .account-area .account{
 	display: flex;
@@ -299,11 +559,12 @@ nav{
 }
 
 .poster img{
+	width: 100px;
 	transition: .2s linear;
 }
 
 .poster:hover > img{
-	transform: scale(1.5);
+	transform: scale(1.1);
 }
 
 .description{
@@ -391,7 +652,7 @@ nav{
 	max-height: 400px;
 	overflow: auto;
 	padding: 8px 12px;
-	background: #2A2424;
+	background: #FCFCFC;
 	border-radius: 8px;
 	border: 1px solid rgba(255, 250, 255, .2);
 	position: absolute;
@@ -441,7 +702,7 @@ nav{
 
 .card:hover{
 	/* background: rgba(250, 250, 250, .1); */
-	border-bottom: 1px solid #E1324B;
+	border-bottom: 1px solid #404E4F;
 }
 
 .card #add{
